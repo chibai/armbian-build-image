@@ -1,0 +1,24 @@
+name: PyPI source deployer
+on:
+  push:
+    tags:
+      - 'nanopir6c*'
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04-arm 
+    steps:
+
+      - name: Checkout Custom Userpatches
+        uses: actions/checkout@v4
+
+      - name: Build Armbian Image
+        uses: armbian/build@main
+        with:
+          armbian_token: ${{ secrets.GITHUB_TOKEN }}
+          armbian_board: "nanopi-r6c" # orangepi5 bananapif3
+          armbian_release: "resolute" # trixie
+          armbian_target: "build"
+          armbian_ui: "xfce" # server xfce
+          armbian_runner_clean: "yes" # recommended for Github runners
+          armbian_config_name: nanopi-r6c-current-realtime
