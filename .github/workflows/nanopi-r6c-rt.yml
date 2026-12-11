@@ -1,8 +1,9 @@
 name: nanopir6c-rt-build
 on:
   push:
-    tags:
-      - 'dev*'
+    branches:
+      - develop
+  workflow_dispatch:
 
 jobs:
   build:
