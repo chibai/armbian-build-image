@@ -2,7 +2,7 @@ name: nanopir6c-rt-build
 on:
   push:
     tags:
-      - 'nanopir6c*'
+      - 'dev*'
 
 jobs:
   build:
@@ -29,4 +29,3 @@ jobs:
           armbian_release: "resolute" # trixie
           armbian_target: "build"
           armbian_ui: "xfce" # server xfce
-          armbian_config_name: nanopi-r6c-current-realtime
