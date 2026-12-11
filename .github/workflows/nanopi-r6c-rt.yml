@@ -1,4 +1,4 @@
-name: PyPI source deployer
+name: nanopir6c-rt-build
 on:
   push:
     tags:
@@ -6,7 +6,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-26.04-arm 
+    runs-on: ubuntu-latest
     steps:
 
       - name: Checkout Custom Userpatches
