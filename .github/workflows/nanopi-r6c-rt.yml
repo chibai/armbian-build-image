@@ -6,8 +6,17 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     steps:
+      - name: Free Disk Space (ARM64 Safe Mode)
+        uses: descriptinc/free-disk-space@main
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false   # 关键：关闭此项以跳过 apt remove google-chrome-stable
+          docker-images: true
+          swap-storage: true
 
       - name: Checkout Custom Userpatches
         uses: actions/checkout@v4
@@ -20,5 +29,4 @@ jobs:
           armbian_release: "resolute" # trixie
           armbian_target: "build"
           armbian_ui: "xfce" # server xfce
-          armbian_runner_clean: "yes" # recommended for Github runners
           armbian_config_name: nanopi-r6c-current-realtime
