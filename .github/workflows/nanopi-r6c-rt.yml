@@ -5,6 +5,12 @@ on:
       - develop
   workflow_dispatch:
 
+# Every run publishes to the same Armbian release tag (e.g. 26.11.8) with
+# replacesArtifacts, so overlapping runs delete each other's assets mid-upload.
+concurrency:
+  group: armbian-release
+  cancel-in-progress: false
+
 jobs:
   build:
     permissions:
