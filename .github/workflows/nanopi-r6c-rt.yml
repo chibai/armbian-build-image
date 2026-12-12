@@ -7,9 +7,22 @@ on:
 
 jobs:
   build:
+    name: Build (${{ matrix.ui }})
     permissions:
       contents: write
     runs-on: ubuntu-26.04-arm
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        ui:
+          - xfce
+          - gnome
+          - cinnamon
+          - kde-plasma
+          - hyprland‌
+
+
     steps:
       - name: Free Disk Space (ARM64 Safe Mode)
         uses: descriptinc/free-disk-space@main
@@ -26,9 +39,15 @@ jobs:
 
       - name: Build Armbian Image
         uses: armbian/build@main
+        env:
+          KERNEL_BTF: "no"
+          CLEAN_LEVEL: "make,debs"
         with:
           armbian_token: ${{ secrets.GITHUB_TOKEN }}
-          armbian_board: "nanopi-r6c" # orangepi5 bananapif3
-          armbian_release: "resolute" # trixie
+          armbian_board: "nanopi-r6c"
+          armbian_branch: "main"
+          armbian_kernel_branch: "current"
+          armbian_release: "resolute"
           armbian_target: "build"
-          armbian_ui: "xfce" # server xfce
+          armbian_ui: ${{ matrix.ui }}
+          armbian_release_prerelease: "true"
